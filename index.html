@@ -39,7 +39,7 @@ section{padding-block:56px 8px;scroll-margin-top:16px}
 .hero-fallback{display:none}
 .hdr{display:block;max-width:1920px;margin:0 auto}
 .hdr img{display:block;width:100%;height:auto;max-width:none}
-.emoji{font-size:44px;line-height:1}
+.emoji{font-size:44px;line-height:1;text-align:center}
 h1,h2{margin:12px 0 0;font-weight:900;letter-spacing:-.02em;text-align:center}
 h1{font-size:clamp(26px,6vw,38px)}
 h2{font-size:clamp(22px,5vw,30px)}
@@ -251,7 +251,31 @@ footer small{display:block;margin-top:6px}
 .rtag{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.12em;color:var(--blue);background:var(--card);padding:2px 8px;border-radius:999px}
 .mdc.rec h3{margin-top:8px}
 .mdc.rec .btn-sm{border:0;font:inherit;font-size:12px;font-weight:700}
-.mdc .row2{display:flex;gap:8px;flex-wrap:wrap}
+.sub .aside{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+.mdc{box-sizing:border-box;align-items:center}
+.fc,.mdc.rec{height:216px}
+.mph{position:relative;flex:none;width:120px;height:120px;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--blue-tint);display:grid;place-items:center}
+.mph span{font-size:11.5px;color:var(--ink-3);text-align:center;padding:6px}
+.mph.em{background:var(--card)}
+.mph.em span{font-size:52px;padding:0}
+.mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-width:760px){.mph{width:136px;height:136px}}
+.mdc .mdi h3{-webkit-line-clamp:3}
+.fc{perspective:1200px;min-width:0}
+.fi{position:relative;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.fc.on .fi{transform:rotateY(180deg)}
+.fi .mdc{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:visibility 0s .25s}
+.fi .fb{transform:rotateY(180deg);flex-direction:column;align-items:stretch;gap:8px;padding:14px 16px}
+.fc.on .ff,.fc:not(.on) .fb{visibility:hidden}
+.fbh{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fbb{flex:none;border:0;background:var(--blue-tint);color:var(--blue);font:inherit;font-size:11.5px;font-weight:700;border-radius:999px;height:26px;padding:0 12px}
+.fb .mdl{margin:0;flex:1;min-height:0;overflow-y:auto;align-content:start;font-size:12px;gap:5px 10px}
+@media(prefers-reduced-motion:reduce){.fi,.fi .mdc{transition:none}}
+.mdc .mdi h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:3px 0 10px}
+.mdc.rec h3{margin:8px 0 4px}
+.mdc.rec .au{margin:0 0 10px}
+.mdc .more,.mdc .rbtn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:140px;max-width:100%;height:30px;padding:0 8px;margin:0;border:0;border-radius:999px;font:inherit;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.mdc .rbtn{background:var(--blue);color:var(--on-blue)}
 /* 모달 */
 .mo{position:fixed;inset:0;z-index:50;background:rgba(10,18,40,.5);display:grid;place-items:center;padding:16px}
 .mbox{background:var(--bg);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
@@ -271,37 +295,44 @@ footer small{display:block;margin-top:6px}
 .ai small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
 .ai p{margin:6px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
 .ai a{color:var(--blue);font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;margin-top:6px}
-/* 후기 */
-.rv{margin-top:26px;background:var(--bg-soft);border-radius:24px;padding:22px 18px;min-width:0}
-.rvh .tag{font-size:11px;font-weight:700;color:var(--blue)}
-.rvh h3{margin:4px 0 4px;font-size:20px;line-height:1.35}
-.rvh p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px 0 0;padding-bottom:4px;scrollbar-width:none}
-.shots::-webkit-scrollbar{display:none}
-.shot{flex:0 0 72%;max-width:300px;scroll-snap-align:start;min-width:0}
-.shot .ph{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--blue-tint);display:grid;place-items:center}
-.shot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot .ph span{font-size:12px;color:var(--ink-3)}
-.shot small{display:block;text-align:center;font-size:12px;color:var(--ink-2);margin-top:6px}
-.memos{display:grid;gap:10px;margin-top:16px}
-@media(min-width:760px){.memos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.memo{background:var(--note);color:var(--note-ink);border-radius:4px 4px 16px 4px;padding:14px 16px;box-shadow:var(--shadow)}
-.memo b{display:block;font-size:11px;opacity:.7;margin-bottom:6px}
-.memo p{margin:0;font-size:13.5px;line-height:1.7}
-.rvlink{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:700;color:var(--blue);text-decoration:underline}
-.minih{margin:30px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--ink-2)}
-.minis{display:grid;gap:10px;margin-top:14px}
+/* 다이어리 (큰 영역) */
+@media(max-width:759px){.fvh,.fvby{text-align:center}.fvact{justify-content:center}}
+.feats{display:grid;gap:22px;margin-top:26px}
+.fv{background:var(--bg-soft);border-radius:24px;padding:20px 18px;min-width:0;display:grid;gap:18px}
+@media(min-width:760px){.fv{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:26px;align-items:start}}
+.fvm{min-width:0}
+.fshots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}
+.fshots::-webkit-scrollbar{display:none}
+.fshot{flex:0 0 100%;scroll-snap-align:start;min-width:0;position:relative;aspect-ratio:4/5;background:var(--blue-tint);display:grid;place-items:center}
+.fshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fshot span{font-size:12px;color:var(--ink-3);text-align:center;line-height:1.6}
+.fvh .tag{font-size:11px;font-weight:700;color:var(--blue)}
+.fvh h3{margin:4px 0 4px;font-size:20px;line-height:1.35}
+.fvh p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.fvt{margin:16px 0 0;font-size:14.5px;line-height:1.85;color:var(--ink)}
+.fvt p{margin:0 0 10px}
+.fvby{margin:14px 0 0;font-size:12.5px;color:var(--ink-3)}
+.fvby b{color:var(--ink-2)}
+.fvact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.fvact .more{margin:0;height:36px;padding:0 16px}
+.fvact .btn{height:36px;padding:0 18px;display:inline-flex;align-items:center;font-size:13px}
+.minis{display:grid;gap:12px;margin-top:22px}
 @media(min-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
-.mini b{display:block;font-size:14.5px}
+.mini{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.mini .mph{width:96px;height:96px}
+.mini .mph span{font-size:10.5px}
+.mini .mt{flex:1;min-width:0}
+.mini b{display:block;font-size:14.5px;line-height:1.4}
 .mini .d{font-size:12px;color:var(--ink-3);margin-top:2px}
-.mini dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12.5px}
-.mini dt{color:var(--blue);font-weight:700;white-space:nowrap}
-.mini dd{margin:0;color:var(--ink-2);min-width:0}
+.mini p{margin:8px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .mini a{display:inline-block;margin-top:8px;font-size:12px;color:var(--blue);font-weight:700;text-decoration:underline}
 /* 굿즈 4칸 */
-.goods{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:760px){.goods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gpager{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;scrollbar-width:none}
+.gpager::-webkit-scrollbar{display:none}
+.gpage{flex:0 0 100%;scroll-snap-align:start;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:16px 10px}
+.gpage .good{flex:0 0 calc((100% - 10px)/2);min-width:0}
+@media(min-width:760px){.gpage{gap:20px 14px}.gpage .good{flex-basis:calc((100% - 42px)/4)}}
+.good .sq img.ct{object-fit:contain}
 @media(max-width:759px){.rpage .rd{flex-direction:column;align-items:center}.rpage .rd>.rcover{width:150px;min-height:200px;align-self:center}.rpage .rinfo{width:100%}}
 /* 가로 롤링 */
 .hroll{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 14px)/2);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
@@ -343,28 +374,32 @@ footer small{display:block;margin-top:6px}
 </section>
 
 <section id="md">
-  <h2>TEAM 비문학.zip 구성원을 <span class="mark">소개합니다</span></h2>
+  <div class="emoji" aria-hidden="true">🐾</div>
+  <h2>ᵀᴱᴬᴹ비문학을 <span class="mark">소개합니다.</span></h2>
+  <p class="sub">비문학 책을 담당하고 있는 이 사람들...<br>어딘지 딱딱하고 재미없을 것 같죠?<br>하지만 누구보다 책을 사랑하고 헐랭하고 웃기다고 자부해요!<br>그리고 무엇보다 비문학 MD들은 독자님들을 기다리고 있어요.<br><span class="aside">(최선을 다해 잘해드려야지. . . )</span></p>
   <div class="mdlist" id="mdList"></div>
   <p class="sample">※ 한 줄 소개 외 항목은 샘플 문구입니다. MD가 직접 쓴 내용으로 교체해 주세요.</p>
 </section>
 
 <section id="year">
-  <span class="eyebrow">지금까지 함께 한 프로젝트</span>
-  <h2>올해 비문학.zip에 <span class="mark">있었던 일</span></h2>
-  <div id="reviewBox"></div>
-  <p class="minih">그 밖에 함께 벌인 일</p>
+  <div class="emoji" aria-hidden="true">🤸🏻‍♀️</div>
+  <h2>ᵀᴱᴬᴹ비문학의 <span class="mark">다이어리</span></h2>
+  <p class="sub">2026년 내내 비문학, 논픽션이라는 이름으로<br>열심히 책을 추천하고, 프로모션을 기획하고 광고를 돌렸는데<br>아무도 모르는 것 같아요.😭<br>그래서 독자님에게 직접 나타나기로 함!</p>
+  <div class="feats" id="featBox"></div>
   <div class="minis" id="miniBox"></div>
-  <p class="sample">※ 인문교양 대상 이미지와 기획 의도·비하인드는 샘플입니다. 벽돌책 이벤트 URL 확인이 필요해요.</p>
+  <p class="sample">※ 이미지(1080×1350 롤링 / 1:1)와 소개글·하고 싶은 말은 샘플입니다. 벽돌책 이벤트 URL 확인이 필요해요.</p>
 </section>
 
 <section id="goods">
-  <h2>올해 비문학.zip이 만든 <span class="mark">굿즈</span></h2>
-  <p class="sub">팀 비문학이 직접 기획하고 만든 것들이에요.</p>
-  <div class="goods" id="goodsBox"></div>
-  <p class="sample">※ 교양 다이어리 이미지는 아직 없어서 타일로 보여요.</p>
+  <div class="emoji" aria-hidden="true">🎁</div>
+  <h2>비문학 사랑단을 위한 <span class="mark">굿즈</span></h2>
+  <p class="sub">비문학 사랑단은 정말 주목해 주셔야 합니다.🙏🏻<br>책 소개만 하는게 아니라 굿즈 기획도 합니다!<br>패브릭백, 티셔츠, 다이어리... 다음엔 무엇을 만들어 볼까요?</p>
+  <div class="gpager" id="goodsBox"></div>
+  <div class="rctl" id="gctl"><button type="button" class="arr" id="gprev" aria-label="이전 굿즈">‹</button><div class="dots" id="gdots"></div><span class="rcount" id="gcount"></span><button type="button" class="arr" id="gnext" aria-label="다음 굿즈">›</button></div>
 </section>
 
 <section id="read">
+  <div class="emoji" aria-hidden="true">👀</div>
   <h2>팀원들이 지금 <span class="mark">읽고 있는 책</span></h2>
   <p class="sub">요즘 팀 비문학 MD들 책상에 펼쳐져 있는 책. 읽으면서 쓴 서평을 그대로 옮겨요.</p>
   <div class="pager" id="readList"></div>
@@ -373,6 +408,7 @@ footer small{display:block;margin-top:6px}
 </section>
 
 <section id="today">
+  <div class="emoji" aria-hidden="true">📖</div>
   <h2>팀 비문학이 고른 2026 <span class="mark">오늘의 책</span></h2>
   <p class="sub" id="todaySub"></p>
   <div class="hroll" id="todayRoll"></div>
@@ -380,6 +416,7 @@ footer small{display:block;margin-top:6px}
 </section>
 
 <section id="job">
+  <div class="emoji" aria-hidden="true">📌</div>
   <h2>TEAM 비문학.zip <span class="mark">모집 요강</span></h2>
   <div class="job">
     <div class="jb">
@@ -440,53 +477,98 @@ footer small{display:block;margin-top:6px}
 
   /* ---------- 구성원 소개 ---------- */
   var FIELDS=['독서 스타일','선호하는 도서 분야','도서 취향','좋아하는 책','좋아하는 음악','그 외 좋아하는 것'];
-  [{k:'h',one:'피아노 콩쿨에서 입상하는 할머니가 되고파'},{k:'p',one:'성실하게 게으름'},{k:'s',one:'귀여운게 딱 좋아!'}].forEach(function(m){
-    var c=el('article','mdc');c.appendChild(el('div','mav',MDS[m.k].e));
-    var inf=el('div','mdi');inf.appendChild(el('div','tag',MDS[m.k].n));inf.appendChild(el('h3','',m.one));
-    var tg=el('button','more','전체 보기');tg.type='button';
-    tg.addEventListener('click',function(){lastBtn=tg;openModal(MDS[m.k].n,m.one,function(b){
-      var dl=el('dl','mdl');FIELDS.forEach(function(f){dl.appendChild(el('dt','',f));dl.appendChild(el('dd','',SMP+'MD가 직접 쓴 내용이 들어가요.'))});b.appendChild(dl)})});
-    inf.appendChild(tg);c.appendChild(inf);$('#mdList').appendChild(c)});
+  // TODO: img에 1:1 프로필 사진 URL을 넣으면 사진이 표시돼요
+  [{k:'h',one:'피아노 콩쿨에서 입상하는 할머니가 되고파',img:''},{k:'p',one:'성실하게 게으름',img:''},{k:'s',one:'귀여운게 딱 좋아!',img:''}].forEach(function(m){
+    var nm=MDS[m.k].n+' ○○○'; // TODO: MD 이름으로 교체
+    var fc=el('div','fc'),fi=el('div','fi'),ff=el('article','mdc ff'),fb=el('div','mdc fb');
+    var ph=el('div','mph');ph.appendChild(el('span','','프로필 사진 1:1'));
+    if(m.img){var im=new Image();im.alt=nm+' 프로필';im.loading='lazy';im.src=m.img;im.addEventListener('error',function(){im.remove()});ph.appendChild(im)}
+    ff.appendChild(ph);
+    var inf=el('div','mdi');inf.appendChild(el('div','tag',nm));inf.appendChild(el('h3','',m.one));
+    var go=el('button','more','알아가기');go.type='button';go.setAttribute('aria-pressed','false');
+    inf.appendChild(go);ff.appendChild(inf);
+    var hd=el('div','fbh');hd.appendChild(el('span','tag',nm));
+    var back=el('button','fbb','돌아가기');back.type='button';hd.appendChild(back);fb.appendChild(hd);
+    var dl=el('dl','mdl');FIELDS.forEach(function(f){dl.appendChild(el('dt','',f));dl.appendChild(el('dd','',SMP+'MD가 직접 쓴 내용이 들어가요.'))});fb.appendChild(dl);
+    function flip(on){fc.classList.toggle('on',on);go.setAttribute('aria-pressed',String(on));try{(on?back:go).focus({preventScroll:true})}catch(e){}}
+    go.addEventListener('click',function(){flip(true)});back.addEventListener('click',function(){flip(false)});
+    fi.appendChild(ff);fi.appendChild(fb);fc.appendChild(fi);$('#mdList').appendChild(fc)});
   (function(){ // 지원 카드 (마지막 카드)
-    var c=el('article','mdc rec');c.appendChild(el('div','mav','🙋'));
-    var inf=el('div','mdi');inf.appendChild(el('span','rtag','RECRUITING'));inf.appendChild(el('h3','','그리고 당신'));
-    inf.appendChild(el('p','au','담당 분야 · 독자'));
-    var b=el('button','btn-sm','TEAM 비문학.zip 지원하기 →');b.type='button';
+    var c=el('article','mdc rec');var ph=el('div','mph em');ph.appendChild(el('span','','🙋'));c.appendChild(ph);
+    var inf=el('div','mdi');inf.appendChild(el('span','rtag','RECRUITING'));inf.appendChild(el('h3','','그리고 독자님'));
+    inf.appendChild(el('p','au','제일 중요한 역할'));
+    var b=el('button','rbtn','ᵀᴱᴬᴹ비문학에 지원하기 >');b.type='button';
     b.addEventListener('click',function(){$('#job').scrollIntoView({behavior:'smooth',block:'start'})});
     inf.appendChild(b);c.appendChild(inf);$('#mdList').appendChild(c)})();
 
   /* ---------- 올해 있었던 일 ---------- */
-  (function(){
-    var rv=el('article','rv'),h=el('div','rvh');h.appendChild(el('div','tag','🐬 인문 MD'));h.appendChild(el('h3','','교보문고 인문교양 대상'));
-    h.appendChild(el('p','','작가·출판인·서점인이 선정한 가장 탁월한 책'));rv.appendChild(h);
-    var sh=el('div','shots');
-    // TODO: 이벤트 헤더·일하는 모습·메일 캡처·비하인드 컷 이미지 URL로 교체
-    ['이벤트 헤더','일하는 모습','메일 캡처','비하인드 컷'].forEach(function(t){var s=el('figure','shot');s.style.margin='0';var ph=el('div','ph');ph.appendChild(el('span','','이미지 준비 중'));s.appendChild(ph);s.appendChild(el('small','',t));sh.appendChild(s)});
-    rv.appendChild(sh);
-    var mm=el('div','memos');
-    [['기획 의도','왜 이 일을 벌였는지 두세 문장으로 적어주세요.'],['비하인드','준비하면서 있었던 일을 짧게 적어주세요.']].forEach(function(x){var m=el('div','memo');m.appendChild(el('b','',x[0]));m.appendChild(el('p','',SMP+x[1]));mm.appendChild(m)});
-    rv.appendChild(mm);
-    rv.appendChild(ext(el('a','rvlink','이벤트 보러가기 →'),'https://event.kyobobook.co.kr/make/247642'));
-    $('#reviewBox').appendChild(rv);
-    // TODO: 벽돌책 이벤트 URL 확인 필요
-    [['2026 여성의 날: Give To Gain','큐레이터 3인의 여성서사 독서 패키지','https://event.kyobobook.co.kr/detail/244615'],
-     ['봄의 교양 모의고사','나의 교양 점수는?','https://event.kyobobook.co.kr/make/245538'],
-     ['도전, 벽돌책 깨기!','지식교양 벽돌책 큐레이션',''],
-     ['뜨거운 감자: AI, 당신의 선택은?','AI가 쓴 문장을 맞춰봐!','https://event.kyobobook.co.kr/make/243934']].forEach(function(m){
-      var d=el('div','mini');d.appendChild(el('b','',m[0]));d.appendChild(el('div','d',m[1]));
-      var dl=el('dl');dl.appendChild(el('dt','','기획 의도'));dl.appendChild(el('dd','',SMP+'한 줄로 적어주세요.'));dl.appendChild(el('dt','','비하인드'));dl.appendChild(el('dd','',SMP+'한 줄로 적어주세요.'));d.appendChild(dl);
-      if(m[2])d.appendChild(ext(el('a','','이벤트 보러가기 →'),m[2]));$('#miniBox').appendChild(d)});
-  })();
+  // TODO: 이미지 URL(imgs, 1080x1350), 프로모션 소개글(기획 의도·비하인드, 약 300자), 작성자 이름으로 교체
+  var LONG=SMP+'[기획 의도] 왜 이 일을 벌였는지 적어주세요. 어떤 독자에게 어떤 책을 건네고 싶었는지, 이 프로모션이 시작된 계기는 무엇인지 두세 문장으로 담아주세요.\n\n[비하인드] 준비하면서 있었던 일을 적어주세요. 후보 도서를 고르며 밤새 나눈 대화, 디자인 시안이 몇 번 바뀌었는지, 오픈 당일 아침의 긴장까지 솔직하게 적으면 독자님께 더 잘 전달돼요. 300자가 넘으면 목록에서는 여기까지만 보이고 전문 보기를 누르면 나머지가 펼쳐져요. 이 문장부터는 전문 보기를 눌러야 보이는 부분이에요. 길이에 부담 갖지 말고 하고 싶은 이야기를 편하게 적어주세요.';
+  var SHORT=SMP+'[기획 의도] 한 줄로 이벤트의 시작을 적어주세요.\n\n[비하인드] 준비하며 기억에 남는 장면을 짧게 적어주세요.';
+  var FEAT=[
+    {t:'교보문고 인문교양 대상',d:'작가·출판인·서점인이 선정한 가장 탁월한 책',u:'https://event.kyobobook.co.kr/make/247642',by:'인문 MD ○○○',imgs:[],text:LONG},
+    {t:'봄의 교양 모의고사',d:'나의 교양 점수는?',u:'https://event.kyobobook.co.kr/make/245538',by:'비문학 MD ○○○',imgs:[],text:SHORT}];
+  FEAT.forEach(function(f,fi){
+    var v=el('article','fv'),m=el('div','fvm'),x=el('div','fvx');
+    var n=f.imgs.length||4,sh=el('div','fshots');
+    for(var i=0;i<n;i++){var s=el('div','fshot');
+      if(f.imgs[i]){var im=new Image();im.alt=f.t+' '+(i+1);im.loading='lazy';im.src=f.imgs[i];im.addEventListener('error',function(){this.remove()});s.appendChild(im)}
+      else{s.appendChild(el('span','','이미지 1080×1350\n'+(i+1)+' / '+n));s.lastChild.style.whiteSpace='pre-line'}
+      sh.appendChild(s)}
+    m.appendChild(sh);
+    var ctl=el('div','rctl'),pv=el('button','arr','‹'),nx=el('button','arr','›'),dots=el('div','dots'),cn=el('span','rcount');
+    pv.type=nx.type='button';pv.setAttribute('aria-label','이전 이미지');nx.setAttribute('aria-label','다음 이미지');
+    for(var k=0;k<n;k++)dots.appendChild(el('i',k===0?'on':''));
+    ctl.appendChild(pv);ctl.appendChild(dots);ctl.appendChild(cn);ctl.appendChild(nx);
+    function sync(){var k=Math.round(sh.scrollLeft/sh.clientWidth);dots.querySelectorAll('i').forEach(function(d,j){d.className=j===k?'on':''});cn.textContent=(k+1)+' / '+n;pv.disabled=k<=0;nx.disabled=k>=n-1}
+    function go(d){sh.scrollTo({left:(Math.round(sh.scrollLeft/sh.clientWidth)+d)*sh.clientWidth,behavior:'smooth'})}
+    sh.addEventListener('scroll',sync);pv.addEventListener('click',function(){go(-1)});nx.addEventListener('click',function(){go(1)});sync();
+    m.appendChild(ctl);v.appendChild(m);
+    var r=el('div','fvr'),h=el('div','fvh');h.appendChild(el('h3','',f.t));h.appendChild(el('p','',f.d));r.appendChild(h);
+    var tx=el('div','fvt');r.appendChild(tx);
+    var flat=f.text.replace(/\s+/g,' '),open=false,tg=null;
+    function paint(){tx.textContent='';
+      if(open||f.text.length<=300){f.text.split(/\n+/).forEach(function(t){if(t.trim())tx.appendChild(el('p','',t.trim()))})}
+      else tx.appendChild(el('p','',cut(flat,300)));
+      if(tg){tg.textContent=open?'접기':'전문 보기';tg.setAttribute('aria-expanded',String(open))}}
+    var act=el('div','fvact');
+    if(f.text.length>300){tg=el('button','more','전문 보기');tg.type='button';tg.setAttribute('aria-expanded','false');tg.addEventListener('click',function(){open=!open;paint()});act.appendChild(tg)}
+    paint();
+    r.appendChild(el('div','fvby','작성자 · '+f.by));
+    act.appendChild(ext(el('a','btn','이벤트 보러가기 →'),f.u));r.appendChild(act);
+    v.appendChild(r);$('#featBox').appendChild(v);sync();window.addEventListener('resize',sync)});
+  // TODO: 이미지(1:1)·하고 싶은 말(약 100자) 교체, 벽돌책 이벤트 URL 확인
+  var MSG=SMP+'하고 싶은 말을 100자 안팎으로 적어주세요. 기획하며 느낀 점이나 독자님께 건네고 싶은 한마디를 가볍게 남겨주세요.';
+  [['2026 여성의 날: Give To Gain','큐레이터 3인의 여성서사 독서 패키지','https://event.kyobobook.co.kr/detail/244615'],
+   ['도전, 벽돌책 깨기!','지식교양 벽돌책 큐레이션',''],
+   ['뜨거운 감자: AI, 당신의 선택은?','AI가 쓴 문장을 맞춰봐!','https://event.kyobobook.co.kr/make/243934'],
+   ['과학책 리뷰왕','과학 독자가 직접 선택한 책','https://event.kyobobook.co.kr/make/245248']].forEach(function(m){
+    var d=el('article','mini'),ph=el('div','mph');ph.appendChild(el('span','','1:1'));d.appendChild(ph);
+    var t=el('div','mt');t.appendChild(el('b','',m[0]));t.appendChild(el('div','d',m[1]));t.appendChild(el('p','',MSG));
+    if(m[2])t.appendChild(ext(el('a','','이벤트 보러가기 →'),m[2]));d.appendChild(t);$('#miniBox').appendChild(d)});
 
   /* ---------- 굿즈 ---------- */
-  var base='https://contents.kyobobook.co.kr/pmtn/2026/event/';
+  var base='https://contents.kyobobook.co.kr/pmtn/2026/event/',pd='https://contents.kyobobook.co.kr/pdt/';
   [['논픽션 티셔츠',base+'tshirt_a7439f0e62d2434f9609fce7a33f7ebe.jpg'],
    ['논픽션 패브릭백 (라이트그린)',base+'lightgreen_f82a47f16eb749a6aaa3eb99c232c242.jpg'],
    ['논픽션 패브릭백 (브라운)',base+'brown_29625b20b48a4c86b25ba7e2b41f27d7.jpg'],
-   ['교양 다이어리','']].forEach(function(g){
+   ['교양 다이어리 (화이트)',pd+'5320000112264.jpg',1],
+   ['교양 다이어리 (블랙)',pd+'5320000112271.jpg',1]].forEach(function(g,gi){ // 4개씩 한 페이지, 5개째부터는 옆으로 넘어가요
+    var box=$('#goodsBox'),pi=Math.floor(gi/4);
+    if(!box.children[pi]){box.appendChild(el('div','gpage'));$('#gdots').appendChild(el('i',pi===0?'on':''))}
     var d=el('div','good'),sq=el('div','sq');sq.appendChild(el('span','',g[0]));
-    if(g[1]){var im=new Image();im.alt=g[0];im.src=g[1];im.addEventListener('error',function(){im.remove()});sq.appendChild(im)}
-    d.appendChild(sq);d.appendChild(el('b','',g[0]));$('#goodsBox').appendChild(d)});
+    var im=new Image();im.alt=g[0];im.src=g[1];if(g[2])im.className='ct';im.addEventListener('error',function(){im.remove()});sq.appendChild(im);
+    d.appendChild(sq);d.appendChild(el('b','',g[0]));box.children[pi].appendChild(d)});
+  (function(){
+    var pg=$('#goodsBox'),dots=$('#gdots'),n=pg.children.length;
+    if(n<2){$('#gctl').hidden=true;return}
+    function sync(){var k=Math.round(pg.scrollLeft/pg.clientWidth);
+      dots.querySelectorAll('i').forEach(function(d,j){d.className=j===k?'on':''});
+      $('#gcount').textContent=(k+1)+' / '+n;$('#gprev').disabled=k<=0;$('#gnext').disabled=k>=n-1}
+    function go(d){pg.scrollTo({left:(Math.round(pg.scrollLeft/pg.clientWidth)+d)*pg.clientWidth,behavior:'smooth'})}
+    pg.addEventListener('scroll',sync);window.addEventListener('resize',sync);
+    $('#gprev').addEventListener('click',function(){go(-1)});$('#gnext').addEventListener('click',function(){go(1)});sync();
+  })();
 
   /* ---------- 읽고 있는 책 (한 권씩 가로 롤링, 전체 보기는 팝업) ---------- */
   // TODO: 샘플. MD가 쓴 실제 서평(최대 3,000자)과 저자명으로 교체
