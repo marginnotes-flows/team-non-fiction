@@ -144,7 +144,8 @@ h2{font-size:var(--fs-display)}
 .rbody.long.rexp{max-height:var(--h,2000px);-webkit-mask-image:none;mask-image:none}
 .rtog{display:block}}
 @media(min-width:760px){
-.rbody.long{max-height:150px;overflow-y:auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--blue-mark) transparent}
+.rd{align-items:flex-start}.rinfo{display:flex;flex-direction:column;height:330px}
+.rbody.long{flex:1 1 0;height:0;min-height:80px;max-height:none;overflow-y:auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--blue-mark) transparent}
 .rbody.long::-webkit-scrollbar{width:6px}.rbody.long::-webkit-scrollbar-thumb{background:var(--blue-mark);border-radius:3px}}
 .rby{font-size:var(--fs-body);font-weight:800;color:var(--blue);margin:0 0 4px}
 .rcount{font-size:var(--fs-cap);color:var(--ink-3);min-width:36px;text-align:center}
@@ -154,7 +155,7 @@ h2{font-size:var(--fs-display)}
 .rinfo .tag{font-size:var(--fs-cap);font-weight:700;color:var(--blue)}
 .rinfo h3{margin:3px 0 0;font-size:var(--fs-title);line-height:1.35}
 .rinfo .au{font-size:var(--fs-cap);color:var(--ink-3);margin-top:2px}
-.rbody{margin:10px 0 6px;font-size:var(--fs-body);color:var(--ink-2);line-height:1.65;white-space:pre-line}
+.rbody{margin:10px 0 6px;font-size:var(--fs-body);color:var(--ink-2);line-height:1.95;white-space:pre-line}
 .more{background:var(--blue-tint);color:var(--blue);border:0;border-radius:999px;font-size:var(--fs-cap);font-weight:700;padding:5px 12px;margin-right:10px}
 /* 카드 그리드 */
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
@@ -398,10 +399,10 @@ footer small{display:block;margin-top:6px;font-size:inherit}
 .jtabs span:first-child{border-left:0}
 </style>
 
-</head><body><!-- 헤더 이미지: PC 1920x1140 = header.gif, 모바일 750x1140 = header_m.gif (index.html과 같은 폴더). 파일이 없으면 자동으로 숨겨져요 -->
+</head><body><!-- 헤더 이미지: PC bnMD_e03.jpg / 모바일 bnMD_e01.jpg (261215_sign) -->
 <picture class="hdr">
-  <source media="(max-width:759px)" srcset="header_m.gif" width="750" height="1140">
-  <img src="header.gif" width="1920" height="1140" alt="우리 비문학, 정상영업 합니다!" onerror="this.hidden=true">
+  <source media="(max-width:759px)" srcset="https://contents.kyobobook.co.kr/pmtn/2026/book/261215_sign/bnMD_e01.jpg">
+  <img src="https://contents.kyobobook.co.kr/pmtn/2026/book/261215_sign/bnMD_e03.jpg" alt="우리 비문학, 정상영업 합니다!" onerror="this.hidden=true">
 </picture>
 <section class="hero" id="hero"><div class="wrap">
   <div class="emoji">📚</div>
@@ -612,7 +613,7 @@ footer small{display:block;margin-top:6px;font-size:inherit}
 
   /* ---------- 지금 읽는 중 (3권 세로 나열 · 긴 소개 전체 노출) ---------- */
   // TODO: 샘플. MD가 쓴 실제 소개글(400~500자 권장)·저자명·출판사로 교체
-  var RT='MD가 지금 읽고 있는 책의 소개가 이 자리에 들어갑니다. 이 책을 왜 집어 들었는지, 읽는 동안 어떤 문장에서 오래 머물렀는지, 어떤 독자에게 권하고 싶은지를 자유롭게 적어 주세요. 소개글은 500자까지는 그대로 보이고, 500자를 넘으면 PC에서는 글 영역만 스크롤되고 모바일에서는 더보기 버튼으로 펼쳐집니다. '+'줄바꿈 없이 한 덩어리로 이어 쓰면 책 표지 옆에 단정하게 자리를 잡습니다. 책을 읽으며 밑줄 그은 문장이 있다면 한두 줄 옮겨 적어도 좋아요. 이 책을 읽고 나서 달라진 생각이나, 같이 읽으면 좋을 다른 책을 덧붙여도 좋습니다. 독자님이 서점에서 이 책을 마주쳤을 때 한 번쯤 손이 가도록, 담당 MD의 목소리로 솔직하게 적어 주세요. 이 책의 어떤 부분이 지금 우리 사회의 어떤 장면과 맞닿아 있는지, 읽기 전에 알았더라면 좋았을 배경지식은 무엇인지도 함께 적어 주시면 독자님이 책을 고르는 데 큰 도움이 됩니다. 어렵게 느껴지는 책이라면 어디서부터 읽으면 좋은지도 알려 주세요. 마지막 문장은 독자님에게 건네는 한마디로 마무리해 주세요.';
+  var RT='MD가 지금 읽고 있는 책의 소개가 이 자리에 들어갑니다. 이 책을 왜 집어 들었는지, 읽는 동안 어떤 문장에서 오래 머물렀는지, 어떤 독자에게 권하고 싶은지를 자유롭게 적어 주세요. 소개글은 500자까지는 그대로 보이고, 500자를 넘으면 PC에서는 글 영역만 스크롤되고 모바일에서는 더보기 버튼으로 펼쳐집니다. '+'줄바꿈 없이 한 덩어리로 이어 쓰면 책 표지 옆에 단정하게 자리를 잡습니다. 책을 읽으며 밑줄 그은 문장이 있다면 한두 줄 옮겨 적어도 좋아요. 이 책을 읽고 나서 달라진 생각이나, 같이 읽으면 좋을 다른 책을 덧붙여도 좋습니다. 독자님이 서점에서 이 책을 마주쳤을 때 한 번쯤 손이 가도록, 담당 MD의 목소리로 솔직하게 적어 주세요. 이 책의 어떤 부분이 지금 우리 사회의 어떤 장면과 맞닿아 있는지, 읽기 전에 알았더라면 좋았을 배경지식은 무엇인지도 함께 적어 주시면 독자님이 책을 고르는 데 큰 도움이 됩니다. 어렵게 느껴지는 책이라면 어디서부터 읽으면 좋은지도 알려 주세요. 마지막 문장은 독자님에게 건네는 한마디로 마무리해 주세요. 이 책을 덮은 뒤에 떠오른 질문이 있다면 그것도 좋은 소개글의 재료가 됩니다. 어떤 장면에서 웃었는지, 어느 대목에서 잠시 책을 내려놓았는지 같은 사소한 기억이 독자님에게는 가장 믿을 만한 추천이 됩니다. 한 문단으로 길게 이어 써도 괜찮고, 문장을 짧게 끊어 리듬을 살려도 좋아요. 다만 책의 결말이나 핵심 반전을 미리 알려 드리는 내용은 피해 주세요. 독자님이 직접 책장을 넘기며 발견할 즐거움은 남겨 두는 편이 좋습니다.';
   var RS='MD가 지금 읽고 있는 책의 소개가 이 자리에 들어갑니다. 500자 이하의 소개글은 접거나 스크롤하지 않고 전부 그대로 보여요. 이 책을 왜 집어 들었는지, 어떤 독자에게 권하고 싶은지를 짧고 선명하게 적어 주세요.';
   var READ=[{t:'케어리스 피플',md:'p',pid:'S000219940524'},{t:'다극세계가 온다',md:'p',pid:'S000218668254'},{t:'다시 전태일',md:'p',pid:'S000219790433'}];
   READ.forEach(function(b,i){
